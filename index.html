@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפות משקעים — ICON ו-COSMO</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  main{max-width:1100px;margin:auto;padding:16px}
+  h1{font-size:22px;margin:8px 0 4px}
+  p{color:#94a3b8;margin:0 0 16px}
+  section{margin:0 0 28px}
+  h2{font-size:18px;margin:0 0 8px}
+  img{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+  .stamp{color:#7dd3fc;font-size:14px}
+  a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<main>
+  <h1>מפות משקעים מצטברות ל־90 שעות</h1>
+  <p>המפה האחרונה שפורסמה מכל מודל. מתעדכן אוטומטית: COSMO ב־10:00 וב־22:00, ICON ב־11:30 וב־23:30 (שעון ישראל, חורף).</p>
+  <section>
+    <h2>ICON <span class="stamp" id="icon-stamp">טוען…</span></h2>
+    <a id="icon-link" href="#"><img id="icon-img" alt="מפת משקעים ICON"></a>
+  </section>
+  <section>
+    <h2>COSMO <span class="stamp" id="cosmo-stamp">טוען…</span></h2>
+    <a id="cosmo-link" href="#"><img id="cosmo-img" alt="מפת משקעים COSMO"></a>
+  </section>
+</main>
+<script>
+// Filenames are precip_YYYYMMDDHH.png (ICON) and cosmo_precip_YYYYMMDDHH.png,
+// HH = 00 or 12 (UTC run). Probe newest first, going back 4 days.
+function stamps(){
+  const out=[]; const now=new Date();
+  for(let d=0; d<5; d++){
+    for(const h of [12,0]){
+      const t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-d,h));
+      if(t>now) continue;
+      const p=n=>String(n).padStart(2,'0');
+      out.push(`${t.getUTCFullYear()}${p(t.getUTCMonth()+1)}${p(t.getUTCDate())}${p(h)}`);
+    }
+  }
+  return out;
+}
+function loadLatest(prefix, imgId, stampId, linkId){
+  const list=stamps(); let i=0;
+  const img=document.getElementById(imgId);
+  const tryNext=()=>{
+    if(i>=list.length){ document.getElementById(stampId).textContent='לא נמצאה מפה'; return; }
+    const s=list[i++]; const src=`${prefix}${s}.png`;
+    const probe=new Image();
+    probe.onload=()=>{ img.src=src; document.getElementById(linkId).href=src;
+      document.getElementById(stampId).textContent=`ריצת ${s.slice(6,8)}/${s.slice(4,6)} ${s.slice(8,10)}Z`; };
+    probe.onerror=tryNext;
+    probe.src=src;
+  };
+  tryNext();
+}
+loadLatest('precip_','icon-img','icon-stamp','icon-link');
+loadLatest('cosmo_precip_','cosmo-img','cosmo-stamp','cosmo-link');
+</script>
+</body>
+</html>
