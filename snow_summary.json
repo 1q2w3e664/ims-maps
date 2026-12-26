@@ -1,0 +1,56 @@
+{
+  "ICON": {
+    "stamp": "2026122600",
+    "file": "icon_snow_2026122600.png",
+    "last_hour": 90.0,
+    "depth_cm": {
+      "max": 50.65,
+      "lat": 33.975,
+      "lon": 35.875
+    },
+    "swe_mm": {
+      "max": 6.67,
+      "lat": 33.975,
+      "lon": 35.9
+    },
+    "Jerusalem": {
+      "grid_lat": 31.775,
+      "grid_lon": 35.2,
+      "depth_max_cm": 0.0,
+      "swe_mm": 0.0
+    },
+    "Hermon": {
+      "grid_lat": 33.3,
+      "grid_lon": 35.85,
+      "depth_max_cm": 0.0,
+      "swe_mm": 0.0
+    }
+  },
+  "COSMO": {
+    "stamp": "2026122606",
+    "file": "cosmo_snow_2026122606.png",
+    "last_hour": 90.0,
+    "depth_cm": {
+      "max": 64.63,
+      "lat": 33.925,
+      "lon": 35.875
+    },
+    "swe_mm": {
+      "max": 0.95,
+      "lat": 33.325,
+      "lon": 35.825
+    },
+    "Jerusalem": {
+      "grid_lat": 31.775,
+      "grid_lon": 35.2,
+      "depth_max_cm": 0.0,
+      "swe_mm": 0.0
+    },
+    "Hermon": {
+      "grid_lat": 33.3,
+      "grid_lon": 35.85,
+      "depth_max_cm": 0.0,
+      "swe_mm": 0.01
+    }
+  }
+}
