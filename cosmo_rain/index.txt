@@ -1,12 +1,6 @@
-source=https://data.israel-meteo-service.org/ims/IMS_COSMO/COSMO_RAIN_2026122900.tar
-stamp=2026122900
+source=https://data.israel-meteo-service.org/ims/IMS_COSMO/COSMO_RAIN_2026122906.tar
+stamp=2026122906
 png_count=48
-TV_rain2_2026122901.png
-TV_rain2_2026122902.png
-TV_rain2_2026122903.png
-TV_rain2_2026122904.png
-TV_rain2_2026122905.png
-TV_rain2_2026122906.png
 TV_rain2_2026122907.png
 TV_rain2_2026122908.png
 TV_rain2_2026122909.png
@@ -49,3 +43,9 @@ TV_rain2_2026123021.png
 TV_rain2_2026123022.png
 TV_rain2_2026123023.png
 TV_rain2_2026123100.png
+TV_rain2_2026123101.png
+TV_rain2_2026123102.png
+TV_rain2_2026123103.png
+TV_rain2_2026123104.png
+TV_rain2_2026123105.png
+TV_rain2_2026123106.png
